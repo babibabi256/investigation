@@ -1,0 +1,28 @@
+domain: travel.rakuten.co.jp
+created: 2026-05-17
+last_verified: 2026-05-17
+
+fetch:
+  requires_js: true
+  user_agent_hint: research-agent/0.1
+  delay_seconds: 3.0
+
+terms:
+  url: https://travel.rakuten.co.jp/info/agreement.html
+  risk_level: high
+  scraping_verdict: exclude
+  reason: 楽天規約により、事前許可なく自動化された手段（ロボット等）で情報取得することを明示的に禁止
+  commercial_use_ban: true
+  redistribution_requirement: 不可
+  api_available: true
+  api_note: 楽天トラベルAPIあり。アプリID取得（審査あり）が必要
+
+robots:
+  url: https://travel.rakuten.co.jp/robots.txt
+  status: unknown
+
+sources: []
+
+notes: |
+  楽天トラベルAPI（楽天Webサービス）の利用が公式推奨ルート。
+  scrapingではなくAPI経由でデータ取得すること。

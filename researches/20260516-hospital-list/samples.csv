@@ -1,0 +1,6 @@
+name,prefecture,address,phone,email,website_url,decision_maker,decision_maker_role,department,source_site,source_url,p2_source_url,p1_status,p2_status,checked_at
+伊藤病院,東京都,東京都渋谷区神宮前4-3-6,0334027411,,https://www.ito-hospital.jp/,,,,ajha.or.jp,https://www.ajha.or.jp/search/url/tokyo_url.html,,ok,not_found,2026-05-16
+日本医科大学付属病院,東京都,東京都文京区千駄木1-1-5,0338222131,,https://www.nms.ac.jp/hosp/,汲田伸一郎,病院長,,ajha.or.jp,https://www.ajha.or.jp/search/url/tokyo_url.html,https://www.nms.ac.jp/hosp/info.html,ok,found,2026-05-16
+板橋中央総合病院,東京都,東京都板橋区小豆沢2-12-7,0339671181,,https://ims-itabashi.jp/,加藤良太朗,院長,,ajha.or.jp,https://www.ajha.or.jp/search/url/tokyo_url.html,https://ims-itabashi.jp/about/,ok,found,2026-05-16
+公益財団法人がん研究会 有明病院,東京都,東京都江東区有明3-8-31,0335200111,,https://www.jfcr.or.jp/hospital/,,,,ajha.or.jp,https://www.ajha.or.jp/search/url/tokyo_url.html,,ok,not_found,2026-05-16
+東京警察病院,東京都,東京都中野区中野4-22-1,0353435611,,https://www.keisatsubyoin.or.jp/,,,,ajha.or.jp,https://www.ajha.or.jp/search/url/tokyo_url.html,,ok,not_found,2026-05-16

@@ -1,0 +1,26 @@
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# research-agent generated data
+research-agent/cache/
+research-agent/outputs/
+research-agent/sessions/
+research-agent/reports/
+
+# Local scraper config
+researches/**/scraper/config.json
+
+# Local temp/output files
+*.log
+tmp/

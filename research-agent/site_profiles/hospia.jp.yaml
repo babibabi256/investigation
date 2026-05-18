@@ -1,0 +1,26 @@
+domain: hospia.jp
+created: 2026-05-17
+last_verified: 2026-05-17
+
+fetch:
+  requires_js: false
+  user_agent_hint: research-agent/0.1 (+contact)
+  delay_seconds: 2.0
+
+terms:
+  url: https://hospia.jp/wp/archives/217
+  risk_level: high
+  scraping_verdict: exclude
+  reason: 利用規約第5条「私的利用の範囲外の利用禁止」(複製・販売・出版を含む業務利用は規約違反)
+  commercial_use_ban: true
+  redistribution_requirement: 不可
+
+robots:
+  url: https://hospia.jp/robots.txt
+  status: unknown
+
+sources: []
+
+notes: |
+  DPC急性期病院中心。技術的にはscraping可能だが、規約上、商用・業務用利用は不可。
+  運営: 株式会社ケアレビュー (名古屋市)。本ドメインは常時 recommended_verdict=exclude として扱う。

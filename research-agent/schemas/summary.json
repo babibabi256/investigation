@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClaudeFacingSummary",
+  "description": "The ONLY JSON shape Claude reads after summarize.py. Keep tiny.",
+  "type": "object",
+  "required": ["url", "title", "fields", "estimated_records", "scraping_possible", "requires_js", "risk_level"],
+  "additionalProperties": false,
+  "properties": {
+    "url": {"type": "string", "format": "uri"},
+    "title": {"type": "string", "maxLength": 200},
+    "fields": {
+      "type": "array",
+      "description": "Field names detected on the page (name/address/phone/url/email/decision_maker)",
+      "items": {"type": "string"},
+      "maxItems": 16
+    },
+    "estimated_records": {
+      "type": ["integer", "null"],
+      "description": "Best-effort count of records visible from this page or its pagination"
+    },
+    "estimate_method": {
+      "type": "string",
+      "description": "How estimated_records was inferred, e.g. table_rows / unique_phone_count / prefecture_links / none"
+    },
+    "estimate_confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", ""],
+      "description": "Confidence for estimated_records"
+    },
+    "scraping_possible": {
+      "type": "string",
+      "enum": ["yes", "conditional", "no", "unknown"]
+    },
+    "requires_js": {"type": "boolean"},
+    "risk_level": {
+      "type": "string",
+      "enum": ["low", "medium", "high", "unknown"]
+    },
+    "list_density": {
+      "type": "string",
+      "enum": ["rich", "name_only", "none", "unknown"],
+      "description": "rich = name+address+phone visible; name_only = just name+url; none = no list"
+    },
+    "category": {
+      "type": "string",
+      "description": "One of the 10 exploration categories (e.g. 全国統一DB / 都道府県DB / 地方協会)"
+    },
+    "notes": {"type": "string", "maxLength": 400},
+    "extract_ref": {
+      "type": "string",
+      "description": "Path to extract.json for follow-up inspection (NOT read by Claude unless needed)"
+    },
+    "site_profile_ref": {
+      "type": ["string", "null"],
+      "description": "Path to site_profiles/<domain>.yaml if available"
+    },
+    "recommended_verdict": {
+      "type": "string",
+      "enum": ["primary", "secondary", "fallback", "exclude", "pending"],
+      "description": "Pre-computed verdict suggestion. Combines extract signals + site_profile.terms. Claude may override."
+    },
+    "terms": {
+      "type": ["object", "null"],
+      "description": "Injected from site_profile if available. Forces Claude to consider regulatory risk.",
+      "properties": {
+        "risk_level": {"type": "string", "enum": ["low", "medium", "high", "unknown"]},
+        "scraping_verdict": {"type": "string", "enum": ["ok", "conditional", "exclude", "unknown"]},
+        "url": {"type": "string"},
+        "reason": {"type": "string", "maxLength": 200}
+      }
+    }
+  }
+}

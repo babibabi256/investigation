@@ -1,0 +1,96 @@
+{
+  "delay_seconds": 1.0,
+  "timeout_seconds": 20,
+  "user_agent": "hospital-list-research/0.1 (+local feasibility research)",
+  "p2_terms": [
+    "事務長",
+    "院長",
+    "病院長",
+    "総長",
+    "理事長",
+    "事務部長",
+    "総務",
+    "購買",
+    "調達",
+    "経営企画",
+    "管理部",
+    "メール",
+    "@"
+  ],
+  "sources": [
+    {
+      "name": "ajha-tokyo",
+      "mode": "list_only",
+      "prefecture": "東京都",
+      "base_url": "https://www.ajha.or.jp",
+      "list_urls": [
+        "https://www.ajha.or.jp/search/url/tokyo_url.html"
+      ],
+      "row_selector": "table tr",
+      "row_name_selector": "td:nth-of-type(1)",
+      "row_url_selector": "td:nth-of-type(2) a",
+      "row_url_attr": "href"
+    },
+    {
+      "_comment": "Example of a high-density prefecture association: address + phone in the list itself.",
+      "_comment_2": "Custom selectors needed per prefecture; this source type cannot be templated like AJHA.",
+      "name": "kanagawa-hospital-association",
+      "mode": "list_only_rich",
+      "prefecture": "神奈川県",
+      "base_url": "https://k-ha.or.jp",
+      "list_urls": [
+        "https://k-ha.or.jp/member_hospital/member_hospital_area1/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area2/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area3/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area4/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area5/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area6/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area7/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area8/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area9/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area10/",
+        "https://k-ha.or.jp/member_hospital/member_hospital_area11/"
+      ],
+      "row_selector": "ul li:has(a[href^='http'])",
+      "row_name_selector": ":scope > *:nth-of-type(1)",
+      "row_address_selector": ":scope > *:nth-of-type(2)",
+      "row_phone_selector": ":scope > *:nth-of-type(3)",
+      "row_url_selector": "a[href^='http']",
+      "row_url_attr": "href"
+    },
+    {
+      "name": "example-hospital-directory",
+      "mode": "follow_links",
+      "base_url": "https://example.com",
+      "list_urls": [
+        "https://example.com/hospitals"
+      ],
+      "list_item_selector": "a.hospital-link",
+      "detail_url_attr": "href",
+      "fields": {
+        "name": {
+          "selectors": ["h1", ".hospital-name"],
+          "attr": "text"
+        },
+        "address": {
+          "selectors": [".address", "dd.address"],
+          "attr": "text"
+        },
+        "phone": {
+          "selectors": [".phone", "dd.phone"],
+          "attr": "text"
+        },
+        "website_url": {
+          "selectors": ["a.official-site", "a[href^='http']"],
+          "attr": "href"
+        },
+        "email": {
+          "selectors": ["a[href^='mailto:']"],
+          "attr": "href"
+        }
+      },
+      "p2_scan_selectors": ["body"],
+      "scan_website_url": false
+    }
+  ]
+}
